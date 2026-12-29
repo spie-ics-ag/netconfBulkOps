@@ -103,8 +103,8 @@ def cli():
 @click.argument("devices", type=click.File("r"), default="devices.txt")
 def nc_get(filter, devices):
     """
-    Retrive configuration and state information from all devices in the
-    DEVICES file according the subtree filter in the FILTER file.
+    Retrieve configuration and state information from all devices in the
+    DEVICES file according to the subtree filter in the FILTER file.
     """
     filter_ = filter.read()
     devs = devices.readlines()
@@ -117,8 +117,8 @@ def nc_get(filter, devices):
 @click.argument("devices", type=click.File("r"), default="devices.txt")
 def nc_get(xpath, devices):
     """
-    Retrive configuration and state information from all devices in the
-    DEVICES file according the XPATH filter.
+    Retrieve configuration and state information from all devices in the
+    DEVICES file according to the XPATH filter.
     """
     devs = devices.readlines()
     with concurrent.futures.ThreadPoolExecutor() as executor:

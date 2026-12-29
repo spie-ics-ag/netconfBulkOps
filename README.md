@@ -4,7 +4,7 @@
 
 netconfBulkOps is a Python script for NETCONF bulk operations (get and edit-config) implemented as a minimum viable product (MVP).
 
-A simple inventory file is used to describe the devices. A second file, containing either the NETCONF configuration payload or a subtree-filter, will then be applied to every device in the inventory. Instead of a subtree-filter or configuraton payload a xPath can be used. The results of the bulk operation is stored in corresponding files.
+A simple inventory file is used to describe the devices. A second file, containing either the NETCONF configuration payload or a subtree-filter, will then be applied to every device in the inventory. Instead of a subtree-filter or configuration payload an xPath can be used. The results of the bulk operation are stored in corresponding files.
 
 ![netconfBulkOps overview](doc/images/ncbo.png)
 
@@ -80,7 +80,7 @@ docker build -t ncbo .
 
 Run and enter the container
 ```bash
-docker run -it -e NCBO_USER -e NCBO_PASS ncbo sh
+docker run -it -e NCBO_USER -e NCBO_PASSWORD ncbo sh
 ```
 
 In order to copy your `[DEVICES]` and `[FILTER]/[CONFIG]` files (see usage below) to the container you may use the [docker cp](https://docs.docker.com/engine/reference/commandline/cp/) command.  
@@ -89,7 +89,7 @@ In order to copy your `[DEVICES]` and `[FILTER]/[CONFIG]` files (see usage below
 
 ### Preparation
 
-Create a inventory file with all devices you want to connect to. Every line in the file represents a hostname or IP address. 
+Create an inventory file with all devices you want to connect to. Every line in the file represents a hostname or IP address. 
 
 **Example**
 ```
@@ -115,8 +115,8 @@ Start the script with the `netconfBulkOps.py read [FILTER] [DEVICES]` command. `
 ```bash
 Usage: netconfBulkOps.py read [FILTER] [DEVICES]
 
-  Retrive configuration and state information from all devices in the DEVICES
-  file according the subtree filter in the FILTER file.
+  Retrieve configuration and state information from all devices in the DEVICES
+  file according to the subtree filter in the FILTER file.
 ```
 
 After the script is completed, you'll find a file per device containing the results in the `output` directory (`output/out_read_[DEVICE NAME OR IP].xml`). 
@@ -128,8 +128,8 @@ Start the script with the `netconfBulkOps.py xpath [XPATH] [DEVICES]` command. `
 ```bash
 Usage: netconfBulkOps.py xpath [XPATH] [DEVICES]
 
-  Retrive configuration and state information from all devices in the
-  DEVICES file according the XPATH filter.
+  Retrieve configuration and state information from all devices in the
+  DEVICES file according to the XPATH filter.
 ```
 
 After the script is completed, you'll find a file per device containing the results in the `output` directory (`output/out_read_[DEVICE NAME OR IP].xml`). 
@@ -160,7 +160,7 @@ Usage: netconfBulkOps.py write [CONFIG] [DEVICES]
   datastore of all devices in the DEVICES file.
 ```
 
-After the script is completed, a HTML report about the configuration results is generated. This report is available as `config_report.html` in the `output` directory.
+After the script is completed, an HTML report about the configuration results is generated. This report is available as `config_report.html` in the `output` directory.
 
 **Example report**
 
